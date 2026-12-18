@@ -2,8 +2,7 @@ import random
 import numpy as np
 
 class MCM:
-
-    def __init__(self, k=1):
+    def __init__(self, k=1, seed=None):
         """
         Markov Chain Model constructor.
 
@@ -23,6 +22,10 @@ class MCM:
         # Transition matrix of auxiliar Markov model
         # Similar structure as self.transition
         self.aux_transition = [{} for _ in range(self.k)]
+
+        # Random numbers generators - introducing seed for reproducibility
+        self.rng = random.Random(seed)
+        self.np_rng = np.random.default_rng(seed)
 
     def train(self, seq):
         """
@@ -105,7 +108,7 @@ class MCM:
             probs = self.transition[state]
         else:
             probs = self.aux_transition[state[-self.aux_k:]] if self.aux_k > 0 else self.aux_transition[""]
-        return np.random.choice(["A","C","G","T"], p=[probs["A"], probs["C"], probs["G"], probs["T"]])
+        return self.np_rng.choice(["A","C","G","T"], p=[probs["A"], probs["C"], probs["G"], probs["T"]])
 
     def generate(self, size=None, N=1):
         """
@@ -123,7 +126,7 @@ class MCM:
         for _ in range(N):
             if self.k == 0:
                 probs = self.transition[""]
-                seq = np.random.choice(["A","C","G","T"], p=[probs["A"], probs["C"], probs["G"], probs["T"]], size=size)
+                seq = self.np_rng.choice(["A","C","G","T"], p=[probs["A"], probs["C"], probs["G"], probs["T"]], size=size)
                 seq = "".join(seq)
             else:
                 seq = self.initial_state()
@@ -165,7 +168,7 @@ class MCM:
         of appeared k-mers in the training sequence.
         """
         keys = list(self.transition.keys())
-        return random.choice(keys)
+        return self.rng.choice(keys)
     
     def check_nucleotides(self, seq):
         """

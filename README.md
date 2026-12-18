@@ -31,13 +31,14 @@ Import module:
 Train model:
 
 ```python
-    mcm = MCM(k)
+    mcm = MCM(k, seed=s)
     mcm.train(seq)
 ```
 
 where:
   - k is the model order
-  - seq is the reference sequence to train the model
+  - s is the seed for the random generator instances used by the model to make simulations reproducible between the runs, leave it out if you want completely new simulations each run
+  - seq is the reference sequence to train the model  
 
 Generate sequences:
 
@@ -70,9 +71,13 @@ There are some examples located in the examples folder. To execute them, the fol
 
 Where X can be [1..2] depending on the genereting method.
 
-- Example 1: Shows how to use the function that returns the list of sequences.
-- Example 2: Shows how to use the iterative form of the generator generator.
+- Example 1: Shows how to use the function that returns the list of sequences, the seed is currently set to 40.
+- Example 2: Shows how to use the iterative form of the generator, the seed is currently set to 30.
 
 ## Authors
 
-Erik Blázquez Fernández (erikblazfer@outlook.es)
+[Erik Blázquez Fernández](erikblazfer@outlook.es)
+
+[Elia Mascolo](Elia.Mascolo@ist.ac.at)
+
+[Olga Dikan](Olga.Dikan@uab.cat)

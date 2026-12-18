@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='Markov_DNA',
-    version='2.0.0',
+    version='2.1.0',
     packages=["Markov_DNA"],
     package_dir={'':'src'},
     install_requires=['numpy'],
