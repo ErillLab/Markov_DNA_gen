@@ -69,15 +69,15 @@ There are some examples located in the examples folder. To execute them, the fol
     python3 examples/exampleX.py
 ```
 
-Where X can be [1..2] depending on the genereting method.
+Where X can be [1..2] depending on the generation method.
 
 - Example 1: Shows how to use the function that returns the list of sequences, the seed is currently set to 40.
 - Example 2: Shows how to use the iterative form of the generator, the seed is currently set to 30.
 
 ## Authors
 
-[Erik Blázquez Fernández](erikblazfer@outlook.es)
+[Erik Blázquez Fernández](mailto:erikblazfer@outlook.es)
 
-[Elia Mascolo](Elia.Mascolo@ist.ac.at)
+[Elia Mascolo](mailto:Elia.Mascolo@ist.ac.at)
 
-[Olga Dikan](Olga.Dikan@uab.cat)
+[Olga Dikan](mailto:Olga.Dikan@uab.cat)
